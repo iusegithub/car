@@ -5,12 +5,12 @@
 <meta name="theme-color" content="#10161b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Car Cockpit</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{width:100%;height:100%;margin:0;background:#121c22;overflow:hidden;overscroll-behavior:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{touch-action:none;user-select:none;-webkit-user-select:none}#scene{display:block;width:100%;height:100%;height:100dvh;max-height:100%;background:#0c1216}svg text{pointer-events:none;user-select:none;fill:#e5edf0;font-family:inherit;letter-spacing:.75px}svg button,svg [role=button]{cursor:pointer;touch-action:manipulation;outline:none}svg [role=button]:focus-visible .outline{stroke:#bfe8ff;stroke-width:4}.active-ring{stroke:#b2d8db;stroke-width:2;filter:url(#glow)}.control .outline{stroke:#7b8589;stroke-width:1.1}.control:active .outline{stroke:#d1e2e2;stroke-width:2}.symbol{fill:none;stroke:#d7e2e4;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.button-label{font-size:11px;fill:#a5bbc1;letter-spacing:1.4px;font-weight:650}.screen{font-weight:500}.status{fill:#adc3c7}.light{fill:#354347;stroke:#50656e;stroke-width:1}.blink .arrow{fill:#71ee8e;filter:url(#greenGlow);stroke:#c1ffca}.hazard-blink{fill:#ff674a!important;filter:url(#redGlow)}.active .active-led{fill:#8ee8bd;filter:url(#greenGlow)}.active .outline{stroke:#86b8ae;stroke-width:1.8}.active .power-symbol{stroke:#8ee8bd}.active .button-label{fill:#b7e8d7}.power-symbol{fill:none;stroke:#bdc9cd;stroke-width:2.8;stroke-linecap:round}.needle{transform-origin:center;transition:transform .25s ease}.wiper{transform-box:view-box;transform-origin:0 0;display:none}.wiper.running{display:block}.wiper.rest{display:block}.rain{opacity:.72;pointer-events:none}.rain-fall{pointer-events:none;animation:rainfall .94s linear infinite}.rain-fall.slow{animation-duration:1.42s;animation-delay:-.57s}@keyframes rainfall{from{transform:translateY(-118px)}to{transform:translateY(0)}}.rain-glass{pointer-events:none;opacity:.88}.fan-blades{transform-box:fill-box;transform-origin:center}.active .fan-blades{animation:spin .6s linear infinite}.playing #radio-wave{opacity:1}.playing #radio-screen{fill:#254143}.glow-text{filter:url(#screenGlow)}#radio-wave{opacity:.24}#wiper-status{fill:#9daeb7}.pin{fill:#aeb9bc}.soft-reflect{pointer-events:none}#rotate{display:none;position:fixed;inset:0;place-items:center;background:linear-gradient(145deg,#23333d,#10191e);color:#e7eef0;padding:30px;text-align:center}#rotate .inner{display:flex;flex-direction:column;gap:22px;align-items:center;font-size:17px;letter-spacing:.6px}#rotate svg{width:104px;height:104px}#rotate p{margin:0;line-height:1.45} @keyframes spin{to{transform:rotate(360deg)}}@media(orientation:portrait){#scene{display:none}#rotate{display:grid}}@media(prefers-reduced-motion:reduce){.fan-blades,.rain-fall{animation:none!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{width:100%;height:100%;margin:0;background:#121c22;overflow:hidden;overscroll-behavior:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{touch-action:none;user-select:none;-webkit-user-select:none}#scene{display:block;width:100%;height:100%;height:100dvh;max-height:100%;background:#0c1216}svg text{pointer-events:none;user-select:none;fill:#e5edf0;font-family:inherit;letter-spacing:.75px}svg button,svg [role=button]{cursor:pointer;touch-action:manipulation;outline:none}svg [role=button]:focus-visible .outline{stroke:#bfe8ff;stroke-width:4}.active-ring{stroke:#b2d8db;stroke-width:2;filter:url(#glow)}.control .outline{stroke:#7b8589;stroke-width:1.1}.control:active .outline{stroke:#d1e2e2;stroke-width:2}.symbol{fill:none;stroke:#d7e2e4;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.button-label{font-size:11px;fill:#a5bbc1;letter-spacing:1.4px;font-weight:650}.screen{font-weight:500}.status{fill:#adc3c7}.light{fill:#354347;stroke:#50656e;stroke-width:1}.blink .arrow{fill:#71ee8e;filter:url(#greenGlow);stroke:#c1ffca}.hazard-blink{fill:#ff674a!important;filter:url(#redGlow)}.active .active-led{fill:#8ee8bd;filter:url(#greenGlow)}.active .outline{stroke:#86b8ae;stroke-width:1.8}.active .power-symbol{stroke:#8ee8bd}.active .button-label{fill:#b7e8d7}.power-symbol{fill:none;stroke:#bdc9cd;stroke-width:2.8;stroke-linecap:round}.needle{transform-origin:center;transition:transform .25s ease}.wiper{transform-box:view-box;transform-origin:0 0;display:none}.wiper.running{display:block}.wiper.rest{display:block}.rain{opacity:.72;pointer-events:none}.rain-fall{pointer-events:none;animation:rainfall .94s linear infinite}.rain-fall.slow{animation-duration:1.42s;animation-delay:-.57s}@keyframes rainfall{from{transform:translateY(-118px)}to{transform:translateY(0)}}.rain-glass{pointer-events:none;opacity:.88}#glove-door{transform-origin:200px 514px;transition:transform .42s cubic-bezier(.2,.75,.3,1)}#glovebox.open #glove-door{transform:scaleY(.27)}#glove-lip{opacity:0;transition:opacity .18s ease}#glovebox.open #glove-lip{opacity:1}#steering-rim{cursor:grab;touch-action:none}#steering-rim:active{cursor:grabbing}.side-pane{transition:transform .75s cubic-bezier(.22,.72,.25,1)}.side-pane.lowered{transform:translateY(260px)}.window-rocker{transition:transform .2s ease}.window-rocker.opened{transform:translateY(2px)}.fan-blades{transform-box:fill-box;transform-origin:center}.active .fan-blades{animation:spin .6s linear infinite}.playing #radio-wave{opacity:1}.playing #radio-screen{fill:#254143}.glow-text{filter:url(#screenGlow)}#radio-wave{opacity:.24}#wiper-status{fill:#9daeb7}.pin{fill:#aeb9bc}.soft-reflect{pointer-events:none}#rotate{display:none;position:fixed;inset:0;place-items:center;background:linear-gradient(145deg,#23333d,#10191e);color:#e7eef0;padding:30px;text-align:center}#rotate .inner{display:flex;flex-direction:column;gap:22px;align-items:center;font-size:17px;letter-spacing:.6px}#rotate svg{width:104px;height:104px}#rotate p{margin:0;line-height:1.45} @keyframes spin{to{transform:rotate(360deg)}}@media(orientation:portrait){#scene{display:none}#rotate{display:grid}}@media(prefers-reduced-motion:reduce){.fan-blades,.rain-fall{animation:none!important}}
 </style>
 </head>
 <body>
 <div id="rotate" aria-label="Turn your phone sideways"><div class="inner"><svg viewBox="0 0 100 100"><rect x="10" y="22" width="40" height="67" rx="7" fill="none" stroke="#a5c5cb" stroke-width="3"/><path d="M35 12 Q72 0 85 35" fill="none" stroke="#91d1c9" stroke-width="3" stroke-linecap="round"/><path d="m75 30 10 5 4-11" fill="none" stroke="#91d1c9" stroke-width="3" stroke-linecap="round"/><rect x="37" y="52" width="58" height="35" rx="6" fill="#182a30" stroke="#dce8ea" stroke-width="3"/><circle cx="88" cy="69" r="2" fill="#b9d5d4"/></svg><p>Turn your phone sideways</p></div></div>
-<svg id="scene" viewBox="0 0 1200 556" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive right-hand-drive car cockpit">
+<svg id="scene" viewBox="-32 -4 1264 564" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive right-hand-drive car cockpit">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#90b9d0"/><stop offset=".61" stop-color="#d1dce2"/><stop offset="1" stop-color="#e7d9c3"/></linearGradient>
 <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#a1a783"/><stop offset="1" stop-color="#5e7653"/></linearGradient>
@@ -34,6 +34,7 @@
 <pattern id="rainFine" width="198" height="118" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e8f5fa" stroke-opacity=".47" stroke-width="1.15" stroke-linecap="round"><path d="M7 4l-5 15M44 27l-4 14M77 3l-6 18M114 59l-5 16M165 18l-6 19M190 96l-3 11M12 74l-4 12M61 91l-5 17M95 38l-4 11M140 109l-2 7M161 70l-5 16M28 114l-3 9"/></g></pattern>
 <pattern id="rainNear" width="241" height="118" patternUnits="userSpaceOnUse"><g fill="none" stroke="#f4fcff" stroke-opacity=".51" stroke-width="1.55" stroke-linecap="round"><path d="M14 15l-7 24M72 67l-5 17M106 2l-5 19M173 80l-7 22M221 41l-6 20M43 100l-4 14M145 32l-5 18"/></g></pattern>
 <mask id="rain-glass-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="300"><rect width="1200" height="300" fill="white"/><path id="wipe-mask-left" fill="black" opacity="0"/><path id="wipe-mask-right" fill="black" opacity="0"/></mask>
+<clipPath id="leftSideGlass"><path d="M-32 30L129 32L63 269-32 289Z"/></clipPath><clipPath id="rightSideGlass"><path d="M1116 32H1232V290L1151 268Z"/></clipPath>
 <clipPath id="windscreen"><path d="M175 24 H1091 L1151 267 Q825 287 600 279 Q310 275 57 268Z"/></clipPath>
 <clipPath id="mirror"><rect x="478" y="19" width="227" height="49" rx="13"/></clipPath>
 <pattern id="grain" width="9" height="8" patternUnits="userSpaceOnUse"><path d="M1 3l1 .2M6 1l1 .2M5 6l1 .2" stroke="#c0cbd0" stroke-opacity=".045" stroke-width=".8"/></pattern>
@@ -43,9 +44,9 @@
 <g id="ticks"><path d="M0-49v8M0-49v8" stroke="#def2f5" stroke-width="2" fill="none"/><path d="M0-49v4" stroke="#c1d1d6" stroke-width="1" transform="rotate(15)"/></g>
 </defs>
 <!-- The outside view -->
-<rect width="1200" height="556" fill="#0a1115"/>
+<rect x="-32" y="-4" width="1264" height="564" fill="#0a1115"/>
 <g clip-path="url(#windscreen)">
-<rect width="1200" height="288" fill="url(#sky)"/>
+<g id="landscape-pan"><rect width="1200" height="288" fill="url(#sky)"/>
 <g opacity=".68" fill="#e5e7e6"><path d="M52 68 Q109 57 131 67 160 51 211 68 244 63 268 76 Q157 84 52 77Z"/><path d="M832 43Q889 28 922 44 955 28 1003 49L1085 60Q962 65 820 60Z"/><path d="M408 95Q455 79 487 93 525 85 576 101L631 105Q542 113 411 102Z"/></g>
 <path d="M0 179 Q107 125 195 155 Q278 98 357 154 Q415 121 475 162 Q563 135 650 173 Q722 102 817 151 Q892 106 977 148 Q1076 115 1200 166V292H0Z" fill="url(#hill)"/>
 <path d="M0 179 Q168 135 288 167 Q420 150 513 174 L690 172 Q811 153 933 166 Q1071 134 1200 171V288H0Z" fill="#a0ac86"/>
@@ -82,6 +83,7 @@
 </g>
 <path id="road-posts" fill="#e7e4d7" d="M618 181h3v9h-3zM573 196h4v14h-4zM497 219h6v20h-6zM741 180h3v9h-3zM796 195h4v14h-4zM876 222h6v20h-6z"/>
 <path id="road-reflectors" fill="#c95e3e" d="M618 181h3v3h-3zM573 196h4v4h-4zM497 219h6v5h-6zM741 180h3v3h-3zM796 195h4v4h-4zM876 222h6v5h-6z"/>
+</g>
 <!-- Gum-lined road, glass reflections and droplets -->
 <rect width="1200" height="290" fill="url(#glass)"/>
 <path d="M235 25 82 255M292 25 175 254M1038 25 1140 249" stroke="#e9fcff" stroke-width="12" opacity=".055"/>
@@ -102,6 +104,19 @@
 <path d="M178 25 70 267M1092 21 1151 269" stroke="#8a989b" stroke-width="3" opacity=".55"/>
 <path d="M0 285 Q164 262 360 265L600 272 860 265 1200 271V556H0Z" fill="url(#dashTop)"/>
 <path d="M0 285 Q164 262 360 265L600 272 860 265 1200 271" stroke="#9babb0" stroke-width="1" opacity=".34" fill="none"/>
+<!-- Side windows: exterior remains visible, glass itself slides down into the door. -->
+<g clip-path="url(#leftSideGlass)">
+<rect x="-32" y="21" width="170" height="270" fill="url(#sky)"/><path d="M-32 170Q25 136 138 172V290H-32Z" fill="#91a584"/><use href="#tree" transform="translate(42 237) scale(.83)"/>
+<g id="left-window-pane" class="side-pane"><path d="M-32 30L129 32L63 269-32 289Z" fill="#87b0c2" opacity=".23"/><rect class="rain-fall" x="-35" y="-118" width="180" height="450" fill="url(#rainNear)" opacity=".76"/><path d="M-32 31L129 33" stroke="#e3f6fd" stroke-width="3"/><path d="M-10 46-28 251M33 45-9 250" stroke="#dbf4fa" stroke-width="8" opacity=".15"/></g>
+</g>
+<g clip-path="url(#rightSideGlass)">
+<rect x="1110" y="22" width="130" height="270" fill="url(#sky)"/><path d="M1110 171Q1170 140 1232 169V290H1110Z" fill="#91a584"/><use href="#tree" transform="translate(1200 244) scale(.75)"/>
+<g id="right-window-pane" class="side-pane"><path d="M1116 32H1232V290L1151 268Z" fill="#87b0c2" opacity=".23"/><rect class="rain-fall" x="1107" y="-118" width="145" height="450" fill="url(#rainNear)" opacity=".76"/><path d="M1116 33H1232" stroke="#e3f6fd" stroke-width="3"/><path d="M1146 49 1192 251" stroke="#dbf4fa" stroke-width="8" opacity=".15"/></g>
+</g>
+<path d="M130 30 63 268M1116 31l35 237" stroke="#172328" stroke-width="10" fill="none"/><path d="M130 30 63 268M1116 31l35 237" stroke="#64767b" stroke-width="1.5" fill="none"/>
+<!-- Exterior mirrors -->
+<g filter="url(#shadow)"><path d="M-7 222l26-13 41 6 6 7-11 12-45 5Z" fill="#18262c" stroke="#75878b" stroke-width="1.2"/><rect x="-17" y="186" width="79" height="36" rx="12" fill="#101a1f" stroke="#83959b" stroke-width="1.1"/><path d="M-10 191H51Q58 191 58 198V211H-10Z" fill="#9cb4b6"/><path d="M-10 204l29-8 39 12v7h-68z" fill="#7c947a"/><path d="M15 197h8l14 19H2Z" fill="#5a6567"/><path d="M18 201h2l5 15h-3z" fill="#e4e5d7"/></g>
+<g filter="url(#shadow)"><path d="M1201 222l-26-13-29 6-5 7 11 12 40 5Z" fill="#18262c" stroke="#75878b" stroke-width="1.2"/><rect x="1147" y="186" width="78" height="36" rx="12" fill="#101a1f" stroke="#83959b" stroke-width="1.1"/><path d="M1152 191H1220V211H1152Z" fill="#9cb4b6"/><path d="M1152 206l35-10 33 8v12h-68z" fill="#7c947a"/><path d="M1186 197h8l14 19h-35Z" fill="#5a6567"/><path d="M1188 201h2l5 15h-3z" fill="#e4e5d7"/></g>
 <path d="M0 303Q290 287 600 299Q930 284 1200 295V556H0Z" fill="url(#dashFace)"/>
 <path d="M0 303Q290 287 600 299Q930 284 1200 295" fill="none" stroke="#788b90" stroke-width="1.2" opacity=".45"/>
 <rect x="0" y="296" width="1200" height="260" fill="url(#grain)"/>
@@ -113,10 +128,21 @@
 <!-- Passenger side dashboard -->
 <path d="M16 332Q184 305 343 319L404 356 401 550H0V362Z" fill="url(#panel)" stroke="#3f5057"/>
 <path d="M20 383Q185 370 371 385" stroke="url(#trim)" stroke-width="4" fill="none"/>
-<path d="M34 413Q199 396 367 412L370 514Q165 524 34 502Z" fill="#141e24" stroke="#35464e" stroke-width="1.5"/>
-<path d="M124 432h126" stroke="#64767e" stroke-width="2" opacity=".65" stroke-linecap="round"/>
+<g transform="translate(72 0) scale(.8 1)"><g id="glovebox" class="control" role="button" tabindex="0" aria-label="Glove compartment" aria-pressed="false">
+<path d="M34 413Q199 396 367 412L370 514Q165 524 34 502Z" fill="#080e12" stroke="#52636b" stroke-width="2"/>
+<path d="M49 423Q196 410 352 423L354 501Q191 515 49 493Z" fill="#10191e" stroke="#26373e" stroke-width="1.2"/>
+<path d="M48 482Q189 494 355 488L354 501Q188 516 49 493Z" fill="#35434a"/>
+<path d="M68 434Q200 424 338 435" stroke="#53626a" opacity=".42" stroke-width="2" fill="none"/>
+<g id="glove-door"><path d="M34 413Q199 396 367 412L370 514Q165 524 34 502Z" fill="#182229" stroke="#35464e" stroke-width="1.5"/><path d="M124 432h126" stroke="#64767e" stroke-width="2" opacity=".72" stroke-linecap="round"/></g>
+<g id="glove-lip"><path d="M35 488Q191 502 370 489L359 507Q192 524 46 508Z" fill="url(#panel)" stroke="#6a787e" stroke-width="1.3"/><path d="M45 492Q194 505 360 493" fill="none" stroke="#82939a" stroke-width=".9"/></g>
+<rect x="24" y="401" width="350" height="119" rx="12" fill="transparent" pointer-events="all"/>
+</g></g>
 <use href="#vent" transform="translate(42 320)"/>
 <path d="M-7 326q20-13 30-8v190l-30 19Z" fill="#0a1217"/>
+<g><path d="M-32 319Q27 311 95 353V556H-32Z" fill="url(#panel)" stroke="#53666c" stroke-width="1.3"/><path d="M-23 373Q28 357 82 376" fill="none" stroke="url(#trim)" stroke-width="4"/><rect x="-14" y="397" width="93" height="31" rx="11" fill="#101a1f" stroke="#65777e"/><path d="M2 411h58" stroke="url(#trim)" stroke-width="7" stroke-linecap="round"/>
+<g id="window-left" class="control" role="button" tabindex="0" aria-label="Passenger window" aria-pressed="false">
+<rect x="-10" y="457" width="89" height="68" rx="13" class="outline" fill="url(#button)"/><g id="window-left-rocker" class="window-rocker"><rect x="8" y="469" width="53" height="44" rx="9" fill="url(#knob)" stroke="#9aabad" stroke-width="1.1"/><path d="M24 480h18l7 17H17Z" fill="none" stroke="#d6e4e6" stroke-width="2.1" stroke-linejoin="round"/><path d="M25 504h18" stroke="#9cb2b8" stroke-width="1.7"/></g><rect x="-15" y="449" width="97" height="83" fill="transparent" pointer-events="all"/></g>
+</g>
 <!-- Instrument cluster hood -->
 <path d="M749 357Q767 298 800 276Q826 256 909 256Q1000 255 1052 280L1090 351Z" fill="#0b1216" stroke="#45555c" stroke-width="2" filter="url(#shadow)"/>
 <path d="M760 351Q785 300 822 286Q910 266 1008 289Q1044 300 1073 351Z" fill="#141e25" stroke="#2d414b" stroke-width="1.2"/>
@@ -189,6 +215,9 @@
 <!-- Right driver's air vent and driver door panel -->
 <use href="#vent" transform="translate(1085 303) scale(.64 .78)"/><path d="M1101 354h99" stroke="url(#trim)" stroke-width="3"/>
 <path d="M1167 375Q1188 371 1200 381V556H1158Z" fill="#0d151b" stroke="#3b4b52"/>
+<g><path d="M1157 348Q1200 319 1232 321V556H1087L1104 453Z" fill="url(#panel)" stroke="#53666c" stroke-width="1.3"/><path d="M1099 447q51-9 133-2" fill="none" stroke="url(#trim)" stroke-width="3"/><rect x="1112" y="454" width="91" height="20" rx="8" fill="#101a1f" stroke="#586c74"/><path d="M1126 464h60" stroke="url(#trim)" stroke-width="5" stroke-linecap="round"/>
+<g id="window-right" class="control" role="button" tabindex="0" aria-label="Driver window" aria-pressed="false">
+<rect x="1116" y="482" width="94" height="63" rx="13" class="outline" fill="url(#button)"/><g id="window-right-rocker" class="window-rocker"><rect x="1134" y="493" width="58" height="41" rx="9" fill="url(#knob)" stroke="#9aabad" stroke-width="1.1"/><path d="M1150 502h20l7 17h-34Z" fill="none" stroke="#d6e4e6" stroke-width="2.1" stroke-linejoin="round"/><path d="M1152 526h17" stroke="#9cb2b8" stroke-width="1.7"/></g><rect x="1110" y="478" width="107" height="72" fill="transparent" pointer-events="all"/></g></g>
 <!-- Sculpted modern BMW-inspired three-spoke leather steering wheel -->
 <g id="wheel-group" transform="translate(916 447)" filter="url(#shadow)">
 <path d="M-46-20L-102-43 -117-24 -108 8 -50 22M46-20L102-43 117-24 108 8 50 22" fill="url(#panel)" stroke="#576369" stroke-width="1.4"/>
@@ -213,6 +242,7 @@
 <path d="M21-13L-15-9M20 0L-17 4" stroke="#475a61" stroke-width="1.1"/>
 <path d="M-7-10l8 5 8-5M-7 11l8-5 8 5" stroke="#c3d1d6" stroke-width="1.5" stroke-linecap="round" fill="none"/>
 </g>
+<circle id="steering-rim" cx="0" cy="0" r="121.5" fill="none" stroke="transparent" stroke-width="48" pointer-events="stroke" role="slider" tabindex="0" aria-label="Steering wheel" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"/>
 <g id="horn-button" class="control" role="button" tabindex="0" aria-label="Horn">
 <path class="outline" d="M-52-32Q-38-47 0-47Q38-47 52-32L57-4Q55 24 35 43Q0 53-35 43Q-55 24-57-4Z" fill="url(#button)" stroke="#77878b" stroke-width="1.3"/>
 <path d="M-45-28Q-31-39 0-39Q31-39 45-28L49-5Q46 22 29 36Q0 45-29 36Q-46 22-49-5Z" fill="#222d32" stroke="#46575e" stroke-width="1.4"/>
@@ -250,12 +280,12 @@
 <path id="left-outside" d="M26 267q20-8 35-5l-7 11H15Z" fill="#e69c33" opacity="0"/><path id="right-outside" d="M1150 262q22 0 38 6l-2 5h-33Z" fill="#e69c33" opacity="0"/>
 </svg>
 
-<audio id="radio-audio" src="al-fatiha.mp3" preload="none" playsinline></audio>
+<audio id="radio-audio" src="al-fatiha.mp3" preload="auto" playsinline></audio>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),scene=$('scene'),radio=$('radio-audio');
-const state={indicator:null,blink:false,wipers:false,fan:false,radio:false,engine:false};
-let ac,master,noiseBuf,fanSound,engineSound,indTimer,wiperRAF,wiperStart,prevStroke=-1,rainSound,rainRestoreRAF,driveRAF,driveLast=0,driveSpeed=0,travel=0,hornSound;
+const state={indicator:null,blink:false,wipers:false,fan:false,radio:false,engine:false,glove:false,windowLeft:false,windowRight:false};
+let ac,master,noiseBuf,fanSound,engineSound,indTimer,wiperRAF,wiperStart,prevStroke=-1,rainSound,rainRestoreRAF,driveRAF,driveLast=0,driveSpeed=0,travel=0,hornSound,engineReady=false,ignitionTimer,ignitionTransition,ignitionToken=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ctx=()=>{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();master=ac.createGain();master.gain.value=.6;const limiter=ac.createDynamicsCompressor();limiter.threshold.value=-16;limiter.ratio.value=5;master.connect(limiter);limiter.connect(ac.destination);noiseBuf=ac.createBuffer(1,Math.round(ac.sampleRate*2),ac.sampleRate);const data=noiseBuf.getChannelData(0);let low=0;for(let i=0;i<data.length;i++){low=.97*low+.03*(Math.random()*2-1);data[i]=Math.max(-1,Math.min(1,low*3.4+.27*(Math.random()*2-1)));}}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac};
 function soundNoise(duration,volume,freq,type='bandpass',freqEnd=freq){const c=ctx();if(!c)return;const n=c.createBufferSource();n.buffer=noiseBuf;const f=c.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(freq,c.currentTime);f.frequency.linearRampToValueAtTime(freqEnd,c.currentTime+duration);f.Q.value=.8;const g=c.createGain();g.gain.setValueAtTime(.001,c.currentTime);g.gain.linearRampToValueAtTime(volume,c.currentTime+.014);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);n.connect(f).connect(g).connect(master);n.start();n.stop(c.currentTime+duration+.02)}
@@ -275,6 +305,8 @@ function restoreRain(){const start=performance.now();function frame(t){const opa
 
 function wiperFrame(t){let elapsed=t-wiperStart,cycle=Math.floor(elapsed/1850),p=(elapsed%1850)/1850;if(!state.wipers&&p<.04){parkWipers();return}const wave=(1-Math.cos(Math.min(1,p/.82)*Math.PI*2))/2;const angle=-7-wave*91;const wipeAngle=p<.41?angle:-98;const clearOpacity=p<.82?.90:Math.max(.35,.90-(p-.82)*3);clearGlass(wipeAngle,clearOpacity);$('wiperLeft').setAttribute('transform','translate(358 280) rotate('+angle+')');$('wiperRight').setAttribute('transform','translate(810 280) rotate('+angle+')');const stroke=cycle*2+(p>=.4?1:0);if(stroke!==prevStroke&&p<.83){prevStroke=stroke;wiperSound()}if(!state.wipers&&p>=.82){parkWipers();return}wiperRAF=requestAnimationFrame(wiperFrame)}
 function parkWipers(){cancelAnimationFrame(wiperRAF);restoreRain();$('wiperLeft').setAttribute('transform','translate(358 280) rotate(-7)');$('wiperRight').setAttribute('transform','translate(810 280) rotate(-7)')}
+function toggleGlove(){ctx();state.glove=!state.glove;setPressed('glovebox',state.glove);$('glovebox').classList.toggle('open',state.glove);tone(state.glove?112:145,.14,.09,'triangle',state.glove?73:88,.02);soundNoise(.17,.14,540,'lowpass',390)}
+function toggleWindow(side){ctx();const key=side==='left'?'windowLeft':'windowRight';state[key]=!state[key];setPressed('window-'+side,state[key]);$(side+'-window-pane').classList.toggle('lowered',state[key]);$('window-'+side+'-rocker').classList.toggle('opened',state[key]);tone(state[key]?143:125,.70,.065,'triangle',state[key]?110:155,.04);soundNoise(.72,.075,850,'lowpass',550)}
 function toggleFan(){ctx();click();state.fan=!state.fan;setPressed('fan-button',state.fan);$('fan-text').textContent=state.fan?'ON':'OFF';if(state.fan){fanSound=loopNoise(.21,950); }else{endLoop(fanSound);fanSound=null}}
 // World-depth perspective: camera advances through a steady cadence of lane marks,
 // reflector posts, near shrubs, passing trees, and a roadside 50 sign. The horizon
@@ -294,25 +326,44 @@ trees.forEach((tree,i)=>objectTransform(tree,i,'tree-',15.0));
 shrubs.forEach((shrub,i)=>objectTransform(shrub,i,'shrub-',12.2));
 const signZ=.72+mod(5.3-travel-.72,21.5),signQ=1/signZ,sign=$('speed-sign');sign.setAttribute('transform','translate('+fmt(667-395*signQ)+' '+fmt(168+116*signQ)+') scale('+(.94*signQ).toFixed(3)+')');sign.setAttribute('opacity',Math.min(1,Math.max(0,(22.0-signZ)*1.5)).toFixed(2))
 }
-function updateSpeed(){const angle=-120+driveSpeed*.75; $('speedneedle').setAttribute('transform','rotate('+angle.toFixed(1)+')');$('speed-display').textContent=Math.round(driveSpeed)+' km/h';$('gear-display').textContent=state.engine||driveSpeed>.3?'D':'P'}
-function driveFrame(t){const dt=driveLast?Math.min(.15,(t-driveLast)/1000):.016;driveLast=t;const target=state.engine?45:0;driveSpeed+=Math.max(-24*dt,Math.min(25*dt,target-driveSpeed));if(driveSpeed<.22&&!state.engine){driveSpeed=0;updateSpeed();driveRAF=null;driveLast=0;return}travel+=driveSpeed/45*2.65*dt;renderRoad();updateSpeed();driveRAF=requestAnimationFrame(driveFrame)}
+function updateSpeed(){const angle=-120+driveSpeed*.75; $('speedneedle').setAttribute('transform','rotate('+angle.toFixed(1)+')');$('speed-display').textContent=Math.round(driveSpeed)+' km/h';$('gear-display').textContent=engineReady||driveSpeed>.3?'D':'P'}
+function driveFrame(t){const dt=driveLast?Math.min(.15,(t-driveLast)/1000):.016;driveLast=t;const target=engineReady?45:0;driveSpeed+=Math.max(-24*dt,Math.min(25*dt,target-driveSpeed));if(driveSpeed<.22&&!engineReady){driveSpeed=0;updateSpeed();driveRAF=null;driveLast=0;return}travel+=driveSpeed/45*2.65*dt;renderRoad();updateSpeed();driveRAF=requestAnimationFrame(driveFrame)}
 function wakeDrive(){if(driveRAF==null){driveLast=0;driveRAF=requestAnimationFrame(driveFrame)}}
 renderRoad();updateSpeed();
-function toggleEngine(){let c=ctx();click();state.engine=!state.engine;wakeDrive();$('engine-label').textContent=state.engine?'STOP':'START';setPressed('engine-button',state.engine);$('tachneedle').setAttribute('transform',state.engine?'rotate(-86)':'rotate(-120)');if(state.engine&&c){tone(92,.28,.13,'triangle',53);engineSound=loopNoise(.22,130);const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=47;g.gain.value=.045;o.connect(g).connect(master);o.start();engineSound={...engineSound,o,g2:g}}else if(engineSound){endLoop(engineSound);if(engineSound.o){engineSound.g2.gain.setTargetAtTime(0,c.currentTime,.05);engineSound.o.stop(c.currentTime+.25)}engineSound=null}}
+function stopIgnitionTransition(){const snd=ignitionTransition;ignitionTransition=null;if(!snd||!ac)return;try{snd.g.gain.cancelScheduledValues(ac.currentTime);snd.g.gain.setTargetAtTime(.001,ac.currentTime,.025);for(const source of snd.nodes)source.stop(ac.currentTime+.12)}catch{}}
+function igniteSound(starting){const c=ctx();if(!c)return;stopIgnitionTransition();const t=c.currentTime,d=starting?.73:.43,g=c.createGain(),filter=c.createBiquadFilter();filter.type='lowpass';filter.frequency.value=starting?970:430;g.gain.setValueAtTime(.001,t);if(starting){for(let i=0;i<5;i++){g.gain.linearRampToValueAtTime(.145,t+.015+i*.125);g.gain.linearRampToValueAtTime(.045,t+.105+i*.125)}g.gain.linearRampToValueAtTime(.001,t+d)}else{g.gain.linearRampToValueAtTime(.13,t+.018);g.gain.exponentialRampToValueAtTime(.001,t+d)}filter.connect(g).connect(master);const motor=c.createOscillator(),noise=c.createBufferSource();motor.type='sawtooth';motor.frequency.setValueAtTime(starting?73:95,t);motor.frequency.exponentialRampToValueAtTime(starting?122:38,t+d);noise.buffer=noiseBuf;noise.loop=true;motor.connect(filter);noise.connect(filter);motor.start();noise.start();motor.stop(t+d+.035);noise.stop(t+d+.035);ignitionTransition={g,nodes:[motor,noise]}}
+function idleOn(){const c=ctx();if(!c)return;engineSound=loopNoise(.19,155);const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(61,c.currentTime);o.frequency.exponentialRampToValueAtTime(47,c.currentTime+.43);g.gain.setValueAtTime(.002,c.currentTime);g.gain.linearRampToValueAtTime(.05,c.currentTime+.28);o.connect(g).connect(master);o.start();engineSound={...engineSound,o,g2:g}}
+function idleOff(){if(engineSound){endLoop(engineSound);if(engineSound.o&&ac){try{engineSound.g2.gain.setTargetAtTime(0,ac.currentTime,.11);engineSound.o.frequency.exponentialRampToValueAtTime(29,ac.currentTime+.24);engineSound.o.stop(ac.currentTime+.39)}catch{}}engineSound=null}}
+function toggleEngine(){ctx();click();state.engine=!state.engine;clearTimeout(ignitionTimer);const token=++ignitionToken;stopIgnitionTransition();$('engine-label').textContent=state.engine?'STOP':'START';setPressed('engine-button',state.engine);
+if(state.engine){engineReady=false;$('tachneedle').setAttribute('transform','rotate(-106)');igniteSound(true);ignitionTimer=setTimeout(()=>{if(token!==ignitionToken||!state.engine)return;engineReady=true;$('tachneedle').setAttribute('transform','rotate(-86)');idleOn();wakeDrive()},720)}
+else{engineReady=false;igniteSound(false);idleOff();$('tachneedle').setAttribute('transform','rotate(-120)');wakeDrive()}}
 const stations=[
  {name:'AL-FATIHA',file:'al-fatiha.mp3',sacred:true},
  {name:'ALPHABET',file:'alphabet.m4a'},
  {name:'POPCORN',file:'popcorn.m4a'},
  {name:'ROW YOUR BOAT',file:'row-boat.m4a'},
- {name:'TWINKLE STAR',file:'twinkle.m4a'},
- {name:'MAKKAH ADHAN',file:'adhan.m4a',sacred:true}
-];let stationIndex=0,playGeneration=0;
+ {name:'TWINKLE STAR',file:'twinkle-sung.m4a'},
+ {name:'MAKKAH ADHAN',file:'adhan-short.m4a',sacred:true}
+];let stationIndex=0,playGeneration=0,loadedFile='al-fatiha.mp3';
 function radioScreen(){const st=stations[stationIndex];$('radio-channel').textContent='CH '+(stationIndex+1)+' · '+(state.radio?'ON':'OFF');$('radio-text').textContent=st.name;setPressed('radio-button',state.radio);scene.classList.toggle('playing',state.radio)}
 function radioOff(){playGeneration++;state.radio=false;radio.pause();radioScreen();if(ac&&master)master.gain.setTargetAtTime(.60,ac.currentTime,.08)}
-function playStation(){const st=stations[stationIndex],generation=++playGeneration;radio.pause();radio.src=st.file;radio.loop=!st.sacred;radio.volume=.62;radio.currentTime=0;radioScreen();if(ac&&master)master.gain.setTargetAtTime(st.sacred?.25:.60,ac.currentTime,.10);radio.play().catch(()=>{if(generation===playGeneration)radioOff()})}
+function playStation(){const st=stations[stationIndex],generation=++playGeneration;radio.pause();if(loadedFile!==st.file){radio.src=st.file;loadedFile=st.file}radio.loop=!st.sacred;radio.volume=.62;radio.currentTime=0;radioScreen();if(ac&&master)master.gain.setTargetAtTime(st.sacred?.25:.60,ac.currentTime,.10);radio.play().catch(()=>{if(generation===playGeneration)radioOff()})}
 function toggleRadio(){ctx();if(!state.radio||!stations[stationIndex].sacred)click();if(state.radio){radioOff();return}state.radio=true;playStation()}
-function changeStation(delta){ctx();if(!state.radio||!stations[stationIndex].sacred)click();stationIndex=(stationIndex+delta+stations.length)%stations.length;if(state.radio)playStation();else{radio.src=stations[stationIndex].file;radioScreen()}}
+function changeStation(delta){ctx();if(!state.radio||!stations[stationIndex].sacred)click();stationIndex=(stationIndex+delta+stations.length)%stations.length;if(state.radio)playStation();else{radio.src=stations[stationIndex].file;loadedFile=stations[stationIndex].file;radioScreen()}}
 radio.addEventListener('ended',()=>{if(stations[stationIndex].sacred)radioOff()});radioScreen();
+// Wheel rim rotates independently of horn center and controls.
+let steeringAngle=0,steeringPointer=null,steeringStart=0,steeringBase=0,steerReturn=null;
+const rim=$('steering-rim'),wheel=$('wheel-group'),pan=$('landscape-pan');
+function pointerAngle(e){const bounds=rim.getBoundingClientRect();return Math.atan2(e.clientY-(bounds.top+bounds.height/2),e.clientX-(bounds.left+bounds.width/2))*180/Math.PI}
+function setSteering(a){steeringAngle=Math.max(-100,Math.min(100,a));wheel.setAttribute('transform','translate(916 447) rotate('+steeringAngle.toFixed(1)+')');rim.setAttribute('aria-valuenow',String(Math.round(steeringAngle)));pan.setAttribute('transform','translate('+(-steeringAngle*.25).toFixed(2)+' 0)')}
+function returnSteering(){const from=steeringAngle,start=performance.now();cancelAnimationFrame(steerReturn);function center(t){let p=Math.min(1,Math.max(0,(t-start)/620));setSteering(from*Math.pow(1-p,3));if(p<1)steerReturn=requestAnimationFrame(center)}steerReturn=requestAnimationFrame(center)}
+rim.addEventListener('pointerdown',e=>{if(steeringPointer!==null)return;e.preventDefault();cancelAnimationFrame(steerReturn);steeringPointer=e.pointerId;steeringStart=pointerAngle(e);steeringBase=steeringAngle;try{rim.setPointerCapture(e.pointerId)}catch{};ctx()});
+rim.addEventListener('pointermove',e=>{if(e.pointerId!==steeringPointer)return;e.preventDefault();let d=pointerAngle(e)-steeringStart;while(d>180)d-=360;while(d<-180)d+=360;setSteering(steeringBase+d)});
+function releaseSteering(e){if(steeringPointer!==null&&(e.pointerId==null||e.pointerId===steeringPointer)){steeringPointer=null;returnSteering()}}
+rim.addEventListener('pointerup',releaseSteering);rim.addEventListener('pointercancel',releaseSteering);rim.addEventListener('lostpointercapture',releaseSteering);
+rim.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home'].includes(e.key)){e.preventDefault();setSteering(e.key==='Home'?0:steeringAngle+(e.key==='ArrowLeft'?-25:25))}});
+rim.addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','Home'].includes(e.key))returnSteering()});
+window.addEventListener('blur',()=>{steeringPointer=null;returnSteering()});
 function hornStart(){if(hornSound)return;let c=ctx();$('horn-button').classList.add('active');if(!c)return;const gain=c.createGain(),filter=c.createBiquadFilter();filter.type='lowpass';filter.frequency.value=1650;filter.Q.value=.5;gain.gain.setValueAtTime(.001,c.currentTime);gain.gain.linearRampToValueAtTime(.105,c.currentTime+.035);filter.connect(gain).connect(master);let oscillators=[];for(const freq of [392,494]){const osc=c.createOscillator();osc.type='sawtooth';osc.frequency.value=freq;osc.connect(filter);osc.start();oscillators.push(osc)}hornSound={gain,oscillators}}
 function hornStop(){const sound=hornSound;hornSound=null;$('horn-button').classList.remove('active');if(sound&&ac){const t=ac.currentTime;try{sound.gain.gain.cancelScheduledValues(t);sound.gain.gain.setTargetAtTime(.0001,t,.025);for(const osc of sound.oscillators)osc.stop(t+.15)}catch{}}}
 const hornEl=$('horn-button');let hornPointer=null;
@@ -321,7 +372,7 @@ function releaseHorn(e){if(hornPointer!==null&&(e.pointerId==null||e.pointerId==
 hornEl.addEventListener('pointerup',releaseHorn);hornEl.addEventListener('pointercancel',releaseHorn);hornEl.addEventListener('lostpointercapture',releaseHorn);
 hornEl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();hornStart()}});
 hornEl.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hornStop()}});
-window.addEventListener('blur',()=>{hornPointer=null;hornStop()});
+window.addEventListener('blur',()=>{hornPointer=null;hornStop()});document.addEventListener('pointerup',releaseHorn);document.addEventListener('pointercancel',releaseHorn);
 function bind(id,fn){const el=$(id);el.addEventListener('click',e=>{e.preventDefault();fn()});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
 const stalk=$('indicator-stalk'),lever=$('indicator-lever');let stalkStart=null;
 function leverPreview(which){lever.setAttribute('transform',which==='left'?'rotate(-13 821 401)':which==='right'?'rotate(13 821 401)':'rotate(0 821 401)')}
@@ -331,8 +382,8 @@ stalk.addEventListener('pointermove',e=>{if(stalkStart!==null&&Math.abs(e.client
 stalk.addEventListener('pointerup',e=>{if(stalkStart===null)return;const which=stalkChoice(e,stalkStart);stalkStart=null;try{stalk.releasePointerCapture(e.pointerId)}catch{};setIndicator(which)});
 stalk.addEventListener('pointercancel',()=>{stalkStart=null;leverPreview(state.indicator)});
 stalk.addEventListener('keydown',e=>{if(['ArrowDown','ArrowLeft','ArrowUp','ArrowRight','Enter',' '].includes(e.key)){e.preventDefault();setIndicator(e.key==='ArrowDown'||e.key==='ArrowLeft'?'left':e.key==='ArrowUp'||e.key==='ArrowRight'?'right':['left','right'].includes(state.indicator)?state.indicator:'left')}});
-bind('hazard-button',()=>setIndicator('hazard'));bind('wiper-button',toggleWipers);bind('fan-button',toggleFan);bind('radio-button',toggleRadio);bind('station-prev',()=>changeStation(-1));bind('station-next',()=>changeStation(1));bind('engine-button',toggleEngine);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hornPointer=null;hornStop();if(state.radio){radio.pause()}if(ac&&ac.state==='running')ac.suspend().catch(()=>{})}else if(state.radio){radio.play().catch(()=>{})}});
+bind('hazard-button',()=>setIndicator('hazard'));bind('wiper-button',toggleWipers);bind('fan-button',toggleFan);bind('glovebox',toggleGlove);bind('window-left',()=>toggleWindow('left'));bind('window-right',()=>toggleWindow('right'));bind('radio-button',toggleRadio);bind('station-prev',()=>changeStation(-1));bind('station-next',()=>changeStation(1));bind('engine-button',toggleEngine);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hornPointer=null;hornStop();steeringPointer=null;setSteering(0);if(state.radio){radio.pause()}if(ac&&ac.state==='running')ac.suspend().catch(()=>{})}else if(state.radio){radio.play().catch(()=>{})}});
 function wakeRain(){const c=ctx();if(c&&!rainSound)rainSound=loopNoise(.105,1550,'bandpass')}
 document.addEventListener('pointerdown',wakeRain,{passive:true});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
