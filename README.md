@@ -8,7 +8,10 @@ Radio playback uses **Surah Al-Fatiha**, recited by Aaqib Azeez (murattal; Hafs 
 
 ## Learning stations
 
-The alphabet, an original popcorn-themed chant, and a rhythmic spoken reading of the public-domain traditional words of Row, Row, Row Your Boat were produced locally with the Australian English Karen synthesized voice. They have no music accompaniment and do not reproduce copyrighted recordings. The popcorn words are an original chant, not an existing copyrighted nursery song.
+- **Alphabet:** an original synthesized a cappella rendition of the familiar alphabet melody, based on the traditional tune documented in Mozart's K.265 theme, [Breitkopf & Härtel, Leipzig, 1878, p.36](https://vmirror.imslp.org/files/imglnks/usimg/b/b3/IMSLP56885-PMLP55775-Mozart_Werke_Breitkopf_Serie_21_KV265.pdf). Traditional letter names A–Z, with Australian "zed"; syllables held at the score's pitches using locally generated voice.
+- **Row Your Boat:** an original synthesized a cappella rendition from E.O. Lyte's [Row Your Boat (round), Franklin Square Song Collection, 1881, p.69](https://archive.org/details/franklinsquares04mccagoog/page/n73/mode/1up), transposed for the locally generated voice. Bibliographic record: [Morgan Library & Museum](https://www.themorgan.org/music-manuscripts-and-printed-music/311191).
+- **Popcorn:** an original popcorn-themed spoken chant, not the existing modern nursery song.
+- No copyrighted recordings, modern arrangements or backing music were used.
 
 ## Adhan station
 
