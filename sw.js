@@ -1,4 +1,4 @@
-const CACHE='car-cockpit-v8',ASSETS=['./','./index.html','./al-fatiha.mp3','./alphabet.m4a','./popcorn.m4a','./row-boat.m4a','./twinkle.m4a','./adhan.m4a','./manifest.webmanifest','./icon.svg','./icon.png'];
+const CACHE='car-cockpit-v9',ASSETS=['./','./index.html','./al-fatiha.mp3','./alphabet.m4a','./popcorn.m4a','./row-boat.m4a','./twinkle.m4a','./adhan.m4a','./manifest.webmanifest','./icon.svg','./icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;

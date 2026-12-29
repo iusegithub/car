@@ -38,6 +38,7 @@
 <clipPath id="mirror"><rect x="478" y="19" width="227" height="49" rx="13"/></clipPath>
 <pattern id="grain" width="9" height="8" patternUnits="userSpaceOnUse"><path d="M1 3l1 .2M6 1l1 .2M5 6l1 .2" stroke="#c0cbd0" stroke-opacity=".045" stroke-width=".8"/></pattern>
 <g id="tree"><path d="M-5 0L-2-73 3-84 7 0Z" fill="#7a7864"/><path d="M-2-41Q-16-68-29-79M2-46Q14-68 31-78" fill="none" stroke="#84836e" stroke-width="4"/><path d="M-37-80Q-53-92-39-107-46-121-22-129-16-146 3-140 23-148 34-128 56-128 52-112 66-98 49-86 36-68 22-76 7-62-7-75-26-67-37-80Z" fill="#647d68"/><path d="M-38-110Q-15-136 2-123 18-145 39-119 54-113 45-97 27-88 13-102-14-83-38-110Z" fill="#859783"/><path d="M-23-123Q-4-138 9-128 25-136 35-119 13-110-23-123Z" fill="#a0ae8c"/></g>
+<g id="road-shrub"><path d="M-35 0Q-40-15-24-20Q-22-30-8-27Q0-49 14-29Q34-35 37-18Q49-12 39 0Z" fill="#607a61"/><path d="M-28-6Q-29-20-13-18Q-9-31 2-26Q11-33 19-22Q36-20 33-8Z" fill="#8b9e78"/><path d="M-21-14Q-11-23-5-19Q1-27 7-19Q21-24 26-16" stroke="#a2ae88" stroke-width="2" fill="none" stroke-linecap="round"/></g>
 <g id="vent"><rect width="153" height="50" rx="11" fill="#0b1216" stroke="#7b8c92" stroke-width="1.4"/><rect x="5" y="5" width="143" height="40" rx="8" fill="#111b21"/><path d="M10 12h133M10 20h133M10 28h133M10 36h133" stroke="#4c5b61" stroke-width="3"/><path d="M10 13h133M10 21h133M10 29h133M10 37h133" stroke="#87949a" stroke-width=".7" opacity=".53"/><rect x="66" y="19" width="23" height="11" rx="3" fill="url(#knob)" stroke="#93a4a8" stroke-width=".7"/></g>
 <g id="ticks"><path d="M0-49v8M0-49v8" stroke="#def2f5" stroke-width="2" fill="none"/><path d="M0-49v4" stroke="#c1d1d6" stroke-width="1" transform="rotate(15)"/></g>
 </defs>
@@ -53,6 +54,7 @@
 <path d="M661 167L710 167 1123 285H255Z" fill="#b8b2a0"/>
 <path d="M669 167L705 167 1050 286H326Z" fill="url(#road)"/>
 <path d="M670 169L674 169 370 285H341Z M703 169L708 170 1037 285H1005Z" fill="#eee6d8"/>
+<path id="road-grain" d="" fill="none" stroke="#aeb9b8" stroke-opacity=".24" stroke-width="1.3" stroke-linecap="round"/>
 <path id="road-marks" d="M688 173L691 173 707 183H701Z M705 191L710 192 749 210H735Z M754 220L764 222 834 273H803Z" fill="#f1e9d9"/>
 <path d="M146 243q92-13 192-11M916 220q105-8 224 6" fill="none" stroke="#c1c59b" stroke-width="2" opacity=".5"/>
 <!-- Distant tree line stays steady while near roadside trees and reflector posts pass with depth. -->
@@ -66,6 +68,17 @@
 <use id="tree-5" href="#tree" transform="translate(952 205) scale(.39)"/>
 <use id="tree-6" href="#tree" transform="translate(881 197) scale(.24)"/>
 <use id="tree-7" href="#tree" transform="translate(1126 255) scale(1.02)"/>
+</g>
+<!-- Low, nearer shrubs and a familiar speed sign travel through the scene with stronger foreground parallax. -->
+<g id="roadside-shrubs" opacity=".95">
+<use id="shrub-0" href="#road-shrub"/><use id="shrub-1" href="#road-shrub"/><use id="shrub-2" href="#road-shrub"/><use id="shrub-3" href="#road-shrub"/>
+<use id="shrub-4" href="#road-shrub"/><use id="shrub-5" href="#road-shrub"/><use id="shrub-6" href="#road-shrub"/><use id="shrub-7" href="#road-shrub"/>
+</g>
+<g id="speed-sign" aria-hidden="true">
+<path d="M-2 0v-68h4V0z" fill="#b8c3c2" stroke="#697971" stroke-width="1"/>
+<circle cx="0" cy="-71" r="22" fill="#deddd4" stroke="#833a38" stroke-width="4"/>
+<circle cx="0" cy="-71" r="17" fill="#f8f5e8"/>
+<text x="0" y="-64" text-anchor="middle" font-size="20" letter-spacing="-1" fill="#172125" style="fill:#172125;font-weight:650">50</text>
 </g>
 <path id="road-posts" fill="#e7e4d7" d="M618 181h3v9h-3zM573 196h4v14h-4zM497 219h6v20h-6zM741 180h3v9h-3zM796 195h4v14h-4zM876 222h6v20h-6z"/>
 <path id="road-reflectors" fill="#c95e3e" d="M618 181h3v3h-3zM573 196h4v4h-4zM497 219h6v5h-6zM741 180h3v3h-3zM796 195h4v4h-4zM876 222h6v5h-6z"/>
@@ -170,7 +183,7 @@
 <g class="control" id="engine-button" role="button" tabindex="0" aria-label="Start or stop engine" aria-pressed="false">
 <rect x="562" y="470" width="101" height="63" rx="12" fill="url(#button)" class="outline"/>
 <circle cx="612" cy="494" r="18" fill="#1d2c31" stroke="url(#trim)" stroke-width="2"/><path class="power-symbol" d="M612 486v8M608 489a7 7 0 1 0 8 0"/>
-<text x="612" y="520" text-anchor="middle" class="button-label" font-size="9">ENGINE</text><circle cx="650" cy="479" r="3" fill="#536362" class="active-led"/>
+<text id="engine-label" x="612" y="520" text-anchor="middle" class="button-label" font-size="9">START</text><circle cx="650" cy="479" r="3" fill="#536362" class="active-led"/>
 <rect x="555" y="465" width="115" height="73" fill="transparent" pointer-events="all"/>
 </g>
 <!-- Right driver's air vent and driver door panel -->
@@ -263,21 +276,29 @@ function restoreRain(){const start=performance.now();function frame(t){const opa
 function wiperFrame(t){let elapsed=t-wiperStart,cycle=Math.floor(elapsed/1850),p=(elapsed%1850)/1850;if(!state.wipers&&p<.04){parkWipers();return}const wave=(1-Math.cos(Math.min(1,p/.82)*Math.PI*2))/2;const angle=-7-wave*91;const wipeAngle=p<.41?angle:-98;const clearOpacity=p<.82?.90:Math.max(.35,.90-(p-.82)*3);clearGlass(wipeAngle,clearOpacity);$('wiperLeft').setAttribute('transform','translate(358 280) rotate('+angle+')');$('wiperRight').setAttribute('transform','translate(810 280) rotate('+angle+')');const stroke=cycle*2+(p>=.4?1:0);if(stroke!==prevStroke&&p<.83){prevStroke=stroke;wiperSound()}if(!state.wipers&&p>=.82){parkWipers();return}wiperRAF=requestAnimationFrame(wiperFrame)}
 function parkWipers(){cancelAnimationFrame(wiperRAF);restoreRain();$('wiperLeft').setAttribute('transform','translate(358 280) rotate(-7)');$('wiperRight').setAttribute('transform','translate(810 280) rotate(-7)')}
 function toggleFan(){ctx();click();state.fan=!state.fan;setPressed('fan-button',state.fan);$('fan-text').textContent=state.fan?'ON':'OFF';if(state.fan){fanSound=loopNoise(.21,950); }else{endLoop(fanSound);fanSound=null}}
-// A depth-based road renderer. Only a handful of SVG transforms and two path strings update per frame.
+// World-depth perspective: camera advances through a steady cadence of lane marks,
+// reflector posts, near shrubs, passing trees, and a roadside 50 sign. The horizon
+// remains steady without fake camera shake. This is deliberately activated by START,
+// so OS Reduce Motion does not suppress the movement the user explicitly requests.
 const trees=[{side:-1,z:1.45,spread:435,size:.86},{side:-1,z:3.65,spread:445,size:1.13},{side:-1,z:6.25,spread:430,size:1.2},{side:-1,z:9.8,spread:448,size:1.12},{side:1,z:1.75,spread:449,size:.9},{side:1,z:4.45,spread:436,size:1.23},{side:1,z:7.85,spread:466,size:1.06},{side:1,z:11.3,spread:444,size:1.13}];
+const shrubs=[{side:-1,z:1.3,spread:404,size:1.5},{side:-1,z:3.7,spread:410,size:1.1},{side:-1,z:6.9,spread:396,size:1.4},{side:-1,z:9.1,spread:420,size:.97},{side:1,z:1.75,spread:422,size:1.7},{side:1,z:4.5,spread:406,size:1.2},{side:1,z:7.4,spread:415,size:1.4},{side:1,z:10.8,spread:430,size:1.1}];
 const mod=(x,n)=>((x%n)+n)%n;
-function renderRoad(){let marks='',posts='',reflectors='';const step=1.55,phase=mod(travel,step),clip=n=>Math.max(.91,Math.min(17,n)),fmt=n=>n.toFixed(1);
-for(let i=0;i<12;i++){let near=.91+i*step-phase,far=near+.64;if(far<.91||near>17)continue;near=clip(near);far=clip(far);const q=1/near,r=1/far;let nx=688+144*q,ny=167+119*q,fx=688+144*r,fy=167+119*r;marks+='M'+fmt(nx-9*q)+' '+fmt(ny)+'L'+fmt(nx+9*q)+' '+fmt(ny)+' '+fmt(fx+9*r)+' '+fmt(fy)+' '+fmt(fx-9*r)+' '+fmt(fy)+'Z'}
-const postStep=2.15,postPhase=mod(travel+.8,postStep);
-for(let i=0;i<8;i++){let z=.92+i*postStep-postPhase;if(z<.92||z>17)continue;let q=1/z,y=167+119*q,h=23*q,w=5.3*q,cap=5*q;for(const side of [-1,1]){const x=side<0?667-347*q:708+359*q;const xx=x-w/2;posts+='M'+fmt(xx)+' '+fmt(y-h)+'h'+fmt(w)+'v'+fmt(h)+'h-'+fmt(w)+'Z';reflectors+='M'+fmt(xx)+' '+fmt(y-h)+'h'+fmt(w)+'v'+fmt(cap)+'h-'+fmt(w)+'Z'}}
-$('road-marks').setAttribute('d',marks);$('road-posts').setAttribute('d',posts);$('road-reflectors').setAttribute('d',reflectors);
-for(let i=0;i<trees.length;i++){const tree=trees[i],z=.72+mod(tree.z-.72-travel*.82,12.1),q=1/z;let x=(tree.side<0?667:706)+tree.side*tree.spread*q,y=168+116*q,scale=tree.size*q;let el=$('tree-'+i);el.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') scale('+scale.toFixed(3)+')');el.setAttribute('opacity',Math.min(1,Math.max(0,(12.25-z)*1.6)).toFixed(2))}
+function renderRoad(){let marks='',posts='',reflectors='',grain='';const step=1.75,phase=mod(travel,step),clip=n=>Math.max(.84,Math.min(20,n)),fmt=n=>n.toFixed(1);
+for(let i=0;i<13;i++){let near=.84+i*step-phase,far=near+.77;if(far<.84||near>20)continue;near=clip(near);far=clip(far);const q=1/near,r=1/far;let nx=688+144*q,ny=167+119*q,fx=688+144*r,fy=167+119*r;marks+='M'+fmt(nx-11*q)+' '+fmt(ny)+'L'+fmt(nx+11*q)+' '+fmt(ny)+' '+fmt(fx+11*r)+' '+fmt(fy)+' '+fmt(fx-11*r)+' '+fmt(fy)+'Z'}
+const grainStep=.89,grainPhase=mod(travel,grainStep);for(let i=0;i<21;i++){const z=.88+i*grainStep-grainPhase;if(z<.88||z>17)continue;let q=1/z,y=167+119*q;const seed=Math.floor((travel/grainStep)+i);for(let j=0;j<4;j++){const offset= -275+(mod(seed*79+j*211,540));const x=688+offset*q;grain+='M'+fmt(x)+' '+fmt(y+mod(j*2+seed,4)*q)+'l'+fmt((3+mod(seed+j*4,9))*q)+' 0'}}
+const postStep=2.25,postPhase=mod(travel+.8,postStep);
+for(let i=0;i<10;i++){let z=.84+i*postStep-postPhase;if(z<.84||z>20)continue;let q=1/z,y=167+119*q,h=29*q,w=6.3*q,cap=6.5*q;for(const side of [-1,1]){const x=side<0?667-347*q:708+359*q;const xx=x-w/2;posts+='M'+fmt(xx)+' '+fmt(y-h)+'h'+fmt(w)+'v'+fmt(h)+'h-'+fmt(w)+'Z';reflectors+='M'+fmt(xx)+' '+fmt(y-h)+'h'+fmt(w)+'v'+fmt(cap)+'h-'+fmt(w)+'Z'}}
+$('road-marks').setAttribute('d',marks);$('road-posts').setAttribute('d',posts);$('road-reflectors').setAttribute('d',reflectors);$('road-grain').setAttribute('d',grain);
+function objectTransform(item,index,prefix,depthCycle){const z=.63+mod(item.z-.63-travel,depthCycle),q=1/z;let x=(item.side<0?667:706)+item.side*item.spread*q,y=168+116*q,scale=item.size*q;let el=$(prefix+index);el.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') scale('+scale.toFixed(3)+')');el.setAttribute('opacity',Math.min(1,Math.max(0,(depthCycle+.60-z)*1.8)).toFixed(2))}
+trees.forEach((tree,i)=>objectTransform(tree,i,'tree-',15.0));
+shrubs.forEach((shrub,i)=>objectTransform(shrub,i,'shrub-',12.2));
+const signZ=.72+mod(5.3-travel-.72,21.5),signQ=1/signZ,sign=$('speed-sign');sign.setAttribute('transform','translate('+fmt(667-395*signQ)+' '+fmt(168+116*signQ)+') scale('+(.94*signQ).toFixed(3)+')');sign.setAttribute('opacity',Math.min(1,Math.max(0,(22.0-signZ)*1.5)).toFixed(2))
 }
-function updateSpeed(){const angle=-120+driveSpeed; $('speedneedle').setAttribute('transform','rotate('+angle.toFixed(1)+')');$('speed-display').textContent=Math.round(driveSpeed)+' km/h';$('gear-display').textContent=state.engine||driveSpeed>.3?'D':'P'}
-function driveFrame(t){const dt=driveLast?Math.min(.06,(t-driveLast)/1000):.016;driveLast=t;const target=state.engine?45:0;driveSpeed+=Math.max(-24*dt,Math.min(19*dt,target-driveSpeed));if(driveSpeed<.22&&!state.engine){driveSpeed=0;updateSpeed();driveRAF=null;driveLast=0;return}if(!reduced){travel+=driveSpeed/45*1.65*dt;renderRoad()}updateSpeed();driveRAF=requestAnimationFrame(driveFrame)}
+function updateSpeed(){const angle=-120+driveSpeed*.75; $('speedneedle').setAttribute('transform','rotate('+angle.toFixed(1)+')');$('speed-display').textContent=Math.round(driveSpeed)+' km/h';$('gear-display').textContent=state.engine||driveSpeed>.3?'D':'P'}
+function driveFrame(t){const dt=driveLast?Math.min(.15,(t-driveLast)/1000):.016;driveLast=t;const target=state.engine?45:0;driveSpeed+=Math.max(-24*dt,Math.min(25*dt,target-driveSpeed));if(driveSpeed<.22&&!state.engine){driveSpeed=0;updateSpeed();driveRAF=null;driveLast=0;return}travel+=driveSpeed/45*2.65*dt;renderRoad();updateSpeed();driveRAF=requestAnimationFrame(driveFrame)}
 function wakeDrive(){if(driveRAF==null){driveLast=0;driveRAF=requestAnimationFrame(driveFrame)}}
 renderRoad();updateSpeed();
-function toggleEngine(){let c=ctx();click();state.engine=!state.engine;wakeDrive();setPressed('engine-button',state.engine);$('tachneedle').setAttribute('transform',state.engine?'rotate(-86)':'rotate(-120)');if(state.engine&&c){tone(92,.28,.13,'triangle',53);engineSound=loopNoise(.22,130);const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=47;g.gain.value=.045;o.connect(g).connect(master);o.start();engineSound={...engineSound,o,g2:g}}else if(engineSound){endLoop(engineSound);if(engineSound.o){engineSound.g2.gain.setTargetAtTime(0,c.currentTime,.05);engineSound.o.stop(c.currentTime+.25)}engineSound=null}}
+function toggleEngine(){let c=ctx();click();state.engine=!state.engine;wakeDrive();$('engine-label').textContent=state.engine?'STOP':'START';setPressed('engine-button',state.engine);$('tachneedle').setAttribute('transform',state.engine?'rotate(-86)':'rotate(-120)');if(state.engine&&c){tone(92,.28,.13,'triangle',53);engineSound=loopNoise(.22,130);const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=47;g.gain.value=.045;o.connect(g).connect(master);o.start();engineSound={...engineSound,o,g2:g}}else if(engineSound){endLoop(engineSound);if(engineSound.o){engineSound.g2.gain.setTargetAtTime(0,c.currentTime,.05);engineSound.o.stop(c.currentTime+.25)}engineSound=null}}
 const stations=[
  {name:'AL-FATIHA',file:'al-fatiha.mp3',sacred:true},
  {name:'ALPHABET',file:'alphabet.m4a'},
