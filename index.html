@@ -121,8 +121,8 @@
 <g transform="translate(910 289)">
 <path id="left-arrow" class="arrow" d="M-39 7l13-10v6h17v8h-17v6z" fill="#254a34" stroke="#4d7455"/>
 <path id="right-arrow" class="arrow" d="M39 7L26-3v6H9v8h17v6z" fill="#254a34" stroke="#4d7455"/>
-<rect x="-25" y="23" width="50" height="38" rx="5" fill="#0a181e" stroke="#33494f"/>
-<text id="gear-display" x="0" y="40" text-anchor="middle" font-size="17" fill="#e7edec" font-weight="600">P</text><text id="speed-display" x="0" y="52" text-anchor="middle" font-size="7" fill="#a1b9bd">0 km/h</text>
+<rect x="-44" y="-21" width="88" height="23" rx="5" fill="#0a181e" stroke="#33494f"/>
+<text id="gear-display" x="-31" y="-5" text-anchor="middle" font-size="13" fill="#e7edec" font-weight="600">P</text><text id="speed-display" x="10" y="-5" text-anchor="middle" font-size="11" fill="#a1b9bd">0 km/h</text>
 </g>
 <!-- Center stack physical surround -->
 <path d="M401 304Q540 290 672 307L715 356 700 556H389L389 355Z" fill="url(#panel)" stroke="#4b5b63" stroke-width="2" filter="url(#shadow)"/>
@@ -131,7 +131,7 @@
 <use href="#vent" transform="translate(549 307) scale(.83 .77)"/>
 <rect x="415" y="349" width="258" height="104" rx="13" fill="#0e161c" stroke="#53676e" stroke-width="1.3"/>
 <rect id="radio-screen" x="430" y="361" width="222" height="40" rx="6" fill="#17292e" stroke="#3c5a61"/>
-<text x="443" y="376" font-size="8" fill="#8daeb4">FM  101.7</text><text id="radio-text" x="443" y="391" font-size="12.5" fill="#9bb2b5" class="screen glow-text">RADIO OFF</text>
+<text id="radio-channel" x="443" y="376" font-size="8" fill="#8daeb4">RADIO</text><text id="radio-text" x="443" y="391" font-size="12.5" fill="#9bb2b5" class="screen glow-text">RADIO OFF</text>
 <g id="radio-wave" stroke="#99d7bb" stroke-linecap="round" stroke-width="2" fill="none"><path d="M609 383v-4M615 388v-14M621 391v-20M627 386v-10M633 383v-4"/></g>
 <!-- Radio button separate broad touch region -->
 <g class="control" id="radio-button" role="button" tabindex="0" aria-label="Radio" aria-pressed="false">
@@ -212,24 +212,26 @@
 </g>
 <rect id="indicator-touch" x="702" y="354" width="106" height="90" rx="11" fill="transparent" pointer-events="all"/>
 </g>
-<!-- Right-hand wiper control -->
-<path d="M1013 397l60-16h25v24l-81 17Z" fill="url(#knob)" stroke="#8b9b9f" stroke-width="1.2"/>
-<g class="control" id="wiper-button" role="button" tabindex="0" aria-label="Wipers" aria-pressed="false">
-<rect x="1071" y="366" width="104" height="88" rx="16" fill="url(#button)" class="outline" filter="url(#shadow)"/>
-<g transform="translate(1123 396)" class="symbol"><path d="M-23-12Q0-21 23-12L18 12Q0 5-18 12Z"/><path d="M-3 9l13-19" stroke-width="3.4"/><path d="M-10 9h14"/></g>
-<text x="1123" y="436" text-anchor="middle" class="button-label">WIPERS</text><circle class="active-led" cx="1163" cy="377" r="3" fill="#536362"/>
-<rect x="1064" y="360" width="115" height="100" fill="transparent" pointer-events="all"/>
+<!-- Physical wiper stalk: the lever clicks between two positions, without a separate button label. -->
+<g class="control" id="wiper-button" role="button" tabindex="0" aria-label="Wiper lever" aria-pressed="false">
+<g id="wiper-lever">
+<path d="M1014 396l60-14h39v22l-96 17Z" fill="url(#knob)" stroke="#8b9b9f" stroke-width="1.2"/>
+<path d="M1090 375h68q10 0 10 10v18q0 10-10 10h-68q-7 0-7-8v-22q0-8 7-8Z" fill="url(#button)" stroke="#87999e" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M1147 378v32M1154 378v32M1160 380v28M1094 379v30" stroke="#60737a" stroke-width="1.5" fill="none"/>
+<path d="M1101 381h42" stroke="#899a9f" stroke-width="1" opacity=".52"/>
+</g>
+<rect x="1064" y="351" width="115" height="100" rx="12" fill="transparent" pointer-events="all"/>
 </g>
 <!-- outside indicator feedback subtle amber edge -->
 <path id="left-outside" d="M26 267q20-8 35-5l-7 11H15Z" fill="#e69c33" opacity="0"/><path id="right-outside" d="M1150 262q22 0 38 6l-2 5h-33Z" fill="#e69c33" opacity="0"/>
 </svg>
 
-<audio id="radio-audio" src="radio.m4a" preload="auto" loop playsinline></audio>
+<audio id="radio-audio" src="al-fatiha.mp3" preload="none" playsinline></audio>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),scene=$('scene'),radio=$('radio-audio');
 const state={indicator:null,blink:false,wipers:false,fan:false,radio:false,engine:false};
-let ac,master,noiseBuf,fanSound,engineSound,indTimer,wiperRAF,wiperStart,prevStroke=-1,radioNoise,rainSound,rainRestoreRAF,driveRAF,driveLast=0,driveSpeed=0,travel=0,hornSound;
+let ac,master,noiseBuf,fanSound,engineSound,indTimer,wiperRAF,wiperStart,prevStroke=-1,rainSound,rainRestoreRAF,driveRAF,driveLast=0,driveSpeed=0,travel=0,hornSound;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ctx=()=>{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();master=ac.createGain();master.gain.value=.6;const limiter=ac.createDynamicsCompressor();limiter.threshold.value=-16;limiter.ratio.value=5;master.connect(limiter);limiter.connect(ac.destination);noiseBuf=ac.createBuffer(1,Math.round(ac.sampleRate*2),ac.sampleRate);const data=noiseBuf.getChannelData(0);let low=0;for(let i=0;i<data.length;i++){low=.97*low+.03*(Math.random()*2-1);data[i]=Math.max(-1,Math.min(1,low*3.4+.27*(Math.random()*2-1)));}}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac};
 function soundNoise(duration,volume,freq,type='bandpass',freqEnd=freq){const c=ctx();if(!c)return;const n=c.createBufferSource();n.buffer=noiseBuf;const f=c.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(freq,c.currentTime);f.frequency.linearRampToValueAtTime(freqEnd,c.currentTime+duration);f.Q.value=.8;const g=c.createGain();g.gain.setValueAtTime(.001,c.currentTime);g.gain.linearRampToValueAtTime(volume,c.currentTime+.014);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);n.connect(f).connect(g).connect(master);n.start();n.stop(c.currentTime+duration+.02)}
@@ -242,7 +244,7 @@ function endLoop(obj){if(!obj||!ac)return;try{obj.g.gain.cancelScheduledValues(a
 function setPressed(id,active){let el=$(id);el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))}
 function showIndicators(){const left=state.blink&&(state.indicator==='left'||state.indicator==='hazard'),right=state.blink&&(state.indicator==='right'||state.indicator==='hazard');$('left-arrow').setAttribute('fill',left?'#72ee8c':'#254a34');$('right-arrow').setAttribute('fill',right?'#72ee8c':'#254a34');$('left-arrow').style.filter=left?'url(#greenGlow)':'';$('right-arrow').style.filter=right?'url(#greenGlow)':'';$('left-outside').setAttribute('opacity',left?'.72':'0');$('right-outside').setAttribute('opacity',right?'.72':'0');$('hazard-icon').classList.toggle('hazard-blink',state.indicator==='hazard'&&state.blink)}
 function setIndicator(which){ctx();const next=state.indicator===which?null:which;state.indicator=next;clearInterval(indTimer);state.blink=!!next;setPressed('indicator-stalk',next==='left'||next==='right');$('indicator-lever').setAttribute('transform', next==='left'?'rotate(-13 821 401)':next==='right'?'rotate(13 821 401)':'rotate(0 821 401)');setPressed('hazard-button',next==='hazard');showIndicators();if(next){indicateTick(true);indTimer=setInterval(()=>{state.blink=!state.blink;showIndicators();indicateTick(state.blink)},530)}else click()}
-function toggleWipers(){ctx();state.wipers=!state.wipers;setPressed('wiper-button',state.wipers);click();if(state.wipers){cancelAnimationFrame(rainRestoreRAF);wiperStart=performance.now();prevStroke=-1;cancelAnimationFrame(wiperRAF);wiperRAF=requestAnimationFrame(wiperFrame)}}
+function toggleWipers(){ctx();state.wipers=!state.wipers;setPressed('wiper-button',state.wipers);$('wiper-lever').setAttribute('transform',state.wipers?'rotate(12 1014 402)':'rotate(0 1014 402)');click();if(state.wipers){cancelAnimationFrame(rainRestoreRAF);wiperStart=performance.now();prevStroke=-1;cancelAnimationFrame(wiperRAF);wiperRAF=requestAnimationFrame(wiperFrame)}}
 function wipeSector(x,y,end){const start=-7,r=223,inside=55,point=(radius,a)=>{const rad=a*Math.PI/180;return (x+radius*Math.cos(rad)).toFixed(2)+' '+(y+radius*Math.sin(rad)).toFixed(2)};return 'M'+point(r,start)+' A'+r+' '+r+' 0 0 0 '+point(r,end)+' L'+point(inside,end)+' A'+inside+' '+inside+' 0 0 1 '+point(inside,start)+'Z'}
 function clearGlass(angle,opacity){for(const [id,x] of [['wipe-mask-left',358],['wipe-mask-right',810]]){const el=$(id);el.setAttribute('d',wipeSector(x,280,angle));el.setAttribute('opacity',String(opacity))}}
 function restoreRain(){const start=performance.now();function frame(t){const opacity=Math.max(0,.92*(1-(t-start)/2300));clearGlass(-98,opacity);if(opacity>0)rainRestoreRAF=requestAnimationFrame(frame)}cancelAnimationFrame(rainRestoreRAF);rainRestoreRAF=requestAnimationFrame(frame)}
@@ -265,7 +267,9 @@ function driveFrame(t){const dt=driveLast?Math.min(.06,(t-driveLast)/1000):.016;
 function wakeDrive(){if(driveRAF==null){driveLast=0;driveRAF=requestAnimationFrame(driveFrame)}}
 renderRoad();updateSpeed();
 function toggleEngine(){let c=ctx();click();state.engine=!state.engine;wakeDrive();setPressed('engine-button',state.engine);$('tachneedle').setAttribute('transform',state.engine?'rotate(-86)':'rotate(-120)');if(state.engine&&c){tone(92,.28,.13,'triangle',53);engineSound=loopNoise(.22,130);const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=47;g.gain.value=.045;o.connect(g).connect(master);o.start();engineSound={...engineSound,o,g2:g}}else if(engineSound){endLoop(engineSound);if(engineSound.o){engineSound.g2.gain.setTargetAtTime(0,c.currentTime,.05);engineSound.o.stop(c.currentTime+.25)}engineSound=null}}
-function toggleRadio(){ctx();click();state.radio=!state.radio;setPressed('radio-button',state.radio);scene.classList.toggle('playing',state.radio);$('radio-text').textContent=state.radio?'MORNING FM':'RADIO OFF';if(state.radio){radio.volume=.34;radio.currentTime=0;radio.play().catch(()=>{});radioNoise=loopNoise(.034,1950,'bandpass')}else{radio.pause();endLoop(radioNoise);radioNoise=null}}
+function radioOff(){state.radio=false;setPressed('radio-button',false);scene.classList.remove('playing');$('radio-channel').textContent='RADIO';$('radio-text').textContent='RADIO OFF';radio.pause();if(ac&&master)master.gain.setTargetAtTime(.60,ac.currentTime,.08)}
+function toggleRadio(){let c=ctx();click();if(state.radio){radioOff();return}state.radio=true;setPressed('radio-button',true);scene.classList.add('playing');$('radio-channel').textContent='QUR’AN';$('radio-text').textContent='AL-FATIHA';if(c&&master)master.gain.setTargetAtTime(.25,c.currentTime,.10);radio.volume=.62;radio.currentTime=0;radio.play().catch(()=>{radioOff()})}
+radio.addEventListener('ended',radioOff);
 function hornStart(){if(hornSound)return;let c=ctx();$('horn-button').classList.add('active');if(!c)return;const gain=c.createGain(),filter=c.createBiquadFilter();filter.type='lowpass';filter.frequency.value=1650;filter.Q.value=.5;gain.gain.setValueAtTime(.001,c.currentTime);gain.gain.linearRampToValueAtTime(.105,c.currentTime+.035);filter.connect(gain).connect(master);let oscillators=[];for(const freq of [392,494]){const osc=c.createOscillator();osc.type='sawtooth';osc.frequency.value=freq;osc.connect(filter);osc.start();oscillators.push(osc)}hornSound={gain,oscillators}}
 function hornStop(){const sound=hornSound;hornSound=null;$('horn-button').classList.remove('active');if(sound&&ac){const t=ac.currentTime;try{sound.gain.gain.cancelScheduledValues(t);sound.gain.gain.setTargetAtTime(.0001,t,.025);for(const osc of sound.oscillators)osc.stop(t+.15)}catch{}}}
 const hornEl=$('horn-button');let hornPointer=null;
